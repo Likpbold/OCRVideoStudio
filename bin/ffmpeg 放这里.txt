@@ -1,0 +1,13 @@
+这个文件夹放随程序一起走的二进制工具，不需要系统级安装，也不用管理员权限。
+
+当前内容：
+  ffmpeg.exe / ffprobe.exe   抽帧、提取音轨、读取视频时长（已放好，Gyan 9.0.2 full build）
+  webview2\                  Microsoft Edge WebView2 官方引导安装程序（目标机缺 WebView2 时自动安装）
+
+用途：
+- 开发模式：app\desktop_app.py 会优先使用这里的 ffmpeg；
+- 打包：app\Video2Doc.spec 会把整个 bin\ 打进安装包与绿色版，打包后程序会自动把
+  _internal\bin 加入 PATH，目标机器无需再装 ffmpeg。
+
+想换成更小的版本：到 https://www.gyan.dev/ffmpeg/builds/ 下载 ffmpeg-release-essentials.zip，
+把其中 bin\ 里的 ffmpeg.exe、ffprobe.exe 覆盖到这里即可。

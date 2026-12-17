@@ -1,0 +1,24 @@
+# ---- Python 运行环境 / 打包中间产物 ----
+.venv/
+venv/
+/build/
+/dist/
+发布/
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 体积很大的本地资源（不进仓库，见 Release） ----
+models/
+bin/*.exe
+bin/webview2/
+
+# ---- 前端依赖 ----
+app/frontend/node_modules/
+
+# ---- 运行时生成 ----
+/config.json
+logs/
+run_*.log
+_v2dl_*/
+*.docx

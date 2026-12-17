@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@source "./**/*.{ts,tsx}";
+
+/* 本应用固定浅色主题：leibox 组件里的 dark: 变体只在显式 .dark 下生效，
+   避免系统处于深色模式时侧栏激活胶囊等控件被套上深色样式。 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --v2d-accent-rgb: 37, 99, 235;
+  --v2d-glow-rgb: 50, 145, 255;
+  --v2d-glow2-rgb: 147, 86, 255;
+}
+html.dark {
+  color-scheme: dark;
+}
+:root[data-theme="violet"] {
+  --v2d-accent-rgb: 124, 58, 237;
+  --v2d-glow-rgb: 147, 86, 255;
+  --v2d-glow2-rgb: 59, 130, 246;
+}
+:root[data-theme="emerald"] {
+  --v2d-accent-rgb: 5, 150, 105;
+  --v2d-glow-rgb: 16, 185, 129;
+  --v2d-glow2-rgb: 56, 189, 248;
+}
+:root[data-theme="amber"] {
+  --v2d-accent-rgb: 217, 119, 6;
+  --v2d-glow-rgb: 245, 158, 11;
+  --v2d-glow2-rgb: 236, 72, 153;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(var(--v2d-glow-rgb), 0.1), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(var(--v2d-glow2-rgb), 0.06), transparent 60%),
+    linear-gradient(180deg, #f8faff 0%, #f4f7fd 48%, #f7f9fc 100%);
+  background-attachment: fixed;
+  color: #17181c;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 主题强调色：主要按钮、步骤序号与图标底色跟随所选主题色 */
+.v2d-primary {
+  background-color: rgb(var(--v2d-accent-rgb)) !important;
+  color: #fff !important;
+}
+
+/* 标题/序号玻璃圆形徽章（GlassBadge 收窄为 28×28 圆点） */
+.v2d-step {
+  width: 1.75rem !important;
+  min-width: 1.75rem;
+  height: 1.75rem !important;
+  flex-shrink: 0;
+  background-color: rgb(var(--v2d-accent-rgb)) !important;
+  font-size: 12px;
+  line-height: 1;
+}
+.v2d-step [data-glass-fallback] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* ===== 深色模式（html.dark）：背景、文字与浅色底反色 ===== */
+html.dark body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(var(--v2d-glow-rgb), 0.18), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(var(--v2d-glow2-rgb), 0.12), transparent 60%),
+    linear-gradient(180deg, #0e131e 0%, #131a27 48%, #0f1420 100%);
+  color: #e9eef8;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+html.dark .text-neutral-900 {
+  color: #f1f5f9;
+}
+html.dark .text-neutral-800 {
+  color: #e2e8f0;
+}
+html.dark .text-neutral-700 {
+  color: #cbd5e1;
+}
+html.dark .text-neutral-600 {
+  color: #a9b4c8;
+}
+html.dark .text-neutral-500 {
+  color: #94a3b8;
+}
+html.dark .text-neutral-400 {
+  color: #7f8ea6;
+}
+html.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+html.dark .text-red-600 {
+  color: #fca5a5;
+}
+html.dark .border-black\/10 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.dark .bg-white\/55 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+html.dark .bg-white\/75 {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+html.dark .bg-black\/5 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .bg-black\/\[0\.04\] {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+html.dark .bg-black\/\[0\.06\] {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+html.dark .v2d-drop {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+html.dark .v2d-drop:hover,
+html.dark .v2d-drop:focus-visible {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.09);
+}
+html.dark pre.code {
+  background: rgba(255, 255, 255, 0.07);
+  color: #e8ecf5;
+}
+
+/* ===== 全局滚动条：禁止横向滚动；竖向细圆角自绘样式 ===== */
+html,
+body {
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 24, 28, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 24, 28, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 24, 28, 0.34);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ===== 布局辅助（视觉组件全部来自 leibox/liquid-glass） =====
+   间距体系：4px 基础 / 8px 主节奏（Material 8dp + macOS 20-8-6 规则）
+   - 窗口内容边距 24（p-6）、侧栏与内容区间距 24（gap-6）
+   - 页面卡片间距 24（gap-6）、同组卡片间距 16（gap-4）
+   - 标准卡片内边距 24（p-6）、紧凑控制条 24/16（px-6 py-4）
+   - 标题到正文 8（mt-2）、标签到控件 8（gap-2 / mb-2）、控件组间距 16–24
+   - 分组间隔用 24 的 2 倍微调（pt-6 / mt-6），行高取 1.5–1.7 倍
+*/
+
+/* GlassSelect 默认 w-64，工作台表单里需要占满栅格列 */
+.v2d-select-full {
+  width: 100% !important;
+}
+
+/* 标题栏右侧的小圆窗口按钮（GlassButton sm 的尺寸覆盖） */
+.v2d-win-btn {
+  width: 2rem;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 0;
+}
+
+/* 侧边栏服务状态按钮：占满宽度、左对齐 */
+.v2d-side-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* 视频拖放区：虚线引导（玻璃卡片内） */
+.v2d-drop {
+  border: 1.5px dashed rgba(23, 23, 23, 0.2);
+  background: rgba(255, 255, 255, 0.34);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.v2d-drop:hover,
+.v2d-drop:focus-visible {
+  border-color: rgba(23, 23, 23, 0.4);
+  background: rgba(255, 255, 255, 0.56);
+  outline: none;
+}
+
+/* 左侧导航：悬浮文字始终用深色，避免白色文字与浅色玻璃背景融为一体 */
+.v2d-nav [role="radio"]:hover,
+.v2d-nav [role="tab"]:hover,
+.v2d-nav [role="radio"][aria-checked="true"]:hover,
+.v2d-nav [role="tab"][aria-selected="true"]:hover {
+  color: #171717 !important;
+}
+html.dark .v2d-nav [role="radio"]:hover,
+html.dark .v2d-nav [role="tab"]:hover,
+html.dark .v2d-nav [role="radio"][aria-checked="true"]:hover,
+html.dark .v2d-nav [role="tab"][aria-selected="true"]:hover {
+  color: #f8fafc !important;
+}
+
+/* GlassBadge 状态胶囊：静止显示（animated=false），按文字长度收窄 */
+.v2d-chip {
+  width: 6.5rem !important;
+  height: 26px !important;
+}
+.v2d-chip-wide {
+  width: 7rem !important;
+  min-width: 7rem;
+  height: 26px !important;
+}
+.v2d-chip-idle {
+  background-color: #64748b !important;
+}
+.v2d-chip-run {
+  background-color: #2563eb !important;
+}
+.v2d-chip-ok {
+  background-color: #059669 !important;
+}
+.v2d-chip-err {
+  background-color: #dc2626 !important;
+}
+
+/* 运行日志滚动区 */
+.v2d-log {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 24, 28, 0.18) transparent;
+}
+
+/* 标题栏拖拽区域：文字不可选中 */
+.v2d-drag {
+  cursor: default;
+  user-select: none;
+}
+
+/* 教程代码块 */
+pre.code {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(23, 23, 28, 0.88);
+  color: #e8ecf5;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  font-family: "Cascadia Code", "Consolas", monospace;
+}

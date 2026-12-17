@@ -1,0 +1,5 @@
+{
+  "ollama_url": "http://localhost:11434",
+  "vlm_model": "qwen3-vl:8b",
+  "llm_model": ""
+}
