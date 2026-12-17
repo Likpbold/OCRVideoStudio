@@ -22,3 +22,6 @@ logs/
 run_*.log
 _v2dl_*/
 *.docx
+
+# Private handoff notes
+/交接书.md
